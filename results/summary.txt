@@ -1,0 +1,22 @@
+Experiment 1: sparse graphs, |E| = 5|V|
+  fitted c_a = 4.387e-08 s per |V|^2,  c_b = 4.591e-08 s per (|V|+|E|)log2|V|
+
+Experiment 2: complete graphs, |E| = |V|(|V|-1)
+  fitted c_a = 5.857e-08 s per |V|^2,  c_b = 1.219e-08 s per (|V|+|E|)log2|V|
+
+Experiment 3: fixed |V| = 1000, varying |E|
+  fitted c_a = 5.089e-08 s per |V|^2,  c_b = 1.240e-08 s per (|V|+|E|)log2|V|
+
+Crossover at fixed |V| = 1000:
+  (b) is faster up to |E| = 399600 (density 0.400); (a) is faster from |E| = 499500 (density 0.500).
+
+Conclusions:
+  - (a) runs in O(|V|^2 + |E|) = Theta(|V|^2): in Experiment 3 its time is nearly
+    flat; the small rise comes from the O(1) relaxation work done once per edge.
+  - (b) runs in O((|V|+|E|) log|V|): its time grows linearly with |E| in Experiment 3.
+    On random graphs few relaxations trigger a decrease-key, so in practice it behaves
+    closer to O(|E| + |V| log|V|), i.e. the log factor is rarely paid on every edge.
+  - Sparse graphs (|E| << |V|^2 / log|V|): (b) is much faster.
+  - Dense / complete graphs (|E| ~ |V|^2): (a) is faster, since (b) pays an extra
+    log|V| factor per decrease-key and has a larger constant per operation
+    (heap bookkeeping, list traversal) than a scan of a matrix row.
